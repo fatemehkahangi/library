@@ -1,4 +1,3 @@
-# library
 # Library Management System
 
 ## Project Goal
