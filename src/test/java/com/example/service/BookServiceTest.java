@@ -126,4 +126,136 @@ class BookServiceTest {
         assertEquals(Optional.empty(), bookService.findBookById(null));
         verify(bookRepository, never()).findById(any());
     }
+
+    @Test
+    void removePieces_validQuantity_decreasesCopies() {
+        Book book = new Book("Clean Code", "Robert C. Martin",
+                2008, "1st", "Prentice Hall", 5);
+
+        book.setAvailableCopies(3);
+
+        when(bookRepository.findById(1L)).thenReturn(Optional.of(book));
+        when(bookRepository.save(book)).thenReturn(book);
+
+        Book result = bookService.removePieces(1L, 2);
+
+        assertEquals(3, result.getTotalCopies());
+        assertEquals(1, result.getAvailableCopies());
+        verify(bookRepository).save(book);
+    }
+
+    @Test
+    void removePieces_zeroQuantity_throwsIllegalArgumentException() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> bookService.removePieces(1L, 0)
+        );
+        verify(bookRepository, never()).save(any());
+    }
+
+    @Test
+    void removePieces_negativeQuantity_throwsIllegalArgumentException() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> bookService.removePieces(1L, -1)
+        );
+        verify(bookRepository, never()).save(any());
+    }
+
+    @Test
+    void removePieces_nullQuantity_throwsIllegalArgumentException() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> bookService.removePieces(1L, null)
+        );
+        verify(bookRepository, never()).save(any());
+    }
+
+    @Test
+    void removePieces_exceedsAvailableCopies_throwsIllegalArgumentException() {
+        Book book = new Book("Clean Code", "Robert C. Martin",
+                2008, "1st", "Prentice Hall", 5);
+
+        book.setAvailableCopies(3);
+
+        when(bookRepository.findById(1L)).thenReturn(Optional.of(book));
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> bookService.removePieces(1L, 4)
+        );
+
+        assertEquals(5, book.getTotalCopies());
+        assertEquals(3, book.getAvailableCopies());
+        verify(bookRepository, never()).save(any());
+    }
+
+    @Test
+    void removePieces_allCopiesRemoved_keepsBook() {
+        Book book = new Book("Clean Code", "Robert C. Martin",
+                2008, "1st", "Prentice Hall", 5);
+
+        when(bookRepository.findById(1L)).thenReturn(Optional.of(book));
+        when(bookRepository.save(book)).thenReturn(book);
+
+        Book result = bookService.removePieces(1L, 5);
+
+        assertEquals(0, result.getTotalCopies());
+        assertEquals(0, result.getAvailableCopies());
+
+        verify(bookRepository).save(book);
+        verify(bookRepository, never()).delete(any(Book.class));
+    }
+
+    @Test
+    void removePieces_bookNotFound_throwsIllegalArgumentException() {
+        when(bookRepository.findById(1L)).thenReturn(Optional.empty());
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> bookService.removePieces(1L, 2)
+        );
+        verify(bookRepository, never()).save(any());
+    }
+
+        @Test
+    void deleteBook_noBorrowedCopies_deletesBook() {
+        Book book = new Book("Clean Code", "Robert C. Martin",
+                2008, "1st", "Prentice Hall", 5);
+
+        when(bookRepository.findById(1L)).thenReturn(Optional.of(book));
+
+        bookService.deleteBook(1L);
+
+        verify(bookRepository).delete(book);
+    }
+
+    @Test
+    void deleteBook_hasBorrowedCopies_throwsIllegalArgumentException() {
+        Book book = new Book("Clean Code", "Robert C. Martin",
+                2008, "1st", "Prentice Hall", 5);
+
+        book.setAvailableCopies(3);
+
+        when(bookRepository.findById(1L)).thenReturn(Optional.of(book));
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> bookService.deleteBook(1L)
+        );
+
+        verify(bookRepository, never()).delete(any(Book.class));
+    }
+
+    @Test
+    void deleteBook_bookNotFound_throwsIllegalArgumentException() {
+        when(bookRepository.findById(1L)).thenReturn(Optional.empty());
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> bookService.deleteBook(1L)
+        );
+
+        verify(bookRepository, never()).delete(any(Book.class));
+    }
 }

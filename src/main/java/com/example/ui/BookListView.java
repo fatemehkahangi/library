@@ -81,6 +81,18 @@ public class BookListView extends VerticalLayout {
         grid.addColumn(Book::getTotalCopies)
                 .setHeader("Total").setSortable(true).setAutoWidth(true).setFlexGrow(0)
                 .setTextAlign(ColumnTextAlign.END);
+
+        grid.addComponentColumn(book -> {
+                Button removeButton = new Button("Remove");
+
+                removeButton.addClickListener(event -> {
+                RemoveCopiesDialog dialog = new RemoveCopiesDialog(
+                        book, bookService, this::refreshGrid);
+                dialog.open();
+                });
+
+        return removeButton;
+    }).setHeader("Actions").setAutoWidth(true);
     }
 
     private void refreshGrid() {

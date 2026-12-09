@@ -47,6 +47,46 @@ public class BookService {
         return bookRepository.save(book);
     }
 
+    @Transactional
+    public Book removePieces(Long bookId, Integer n) {
+        if (n == null || n <= 0) {
+            throw new IllegalArgumentException(
+                    "Please enter a valid number of copies (at least 1)");
+        }
+
+        Book book = bookRepository.findById(bookId).orElse(null);
+
+        if (book == null) {
+            throw new IllegalArgumentException("Book not found");
+        }
+
+        if (n > book.getAvailableCopies()) {
+            throw new IllegalArgumentException(
+                    "Cannot remove more copies than are currently available");
+        }
+
+        book.setTotalCopies(book.getTotalCopies() - n);
+        book.setAvailableCopies(book.getAvailableCopies() - n);
+
+        return bookRepository.save(book);
+    }
+
+    @Transactional
+    public void deleteBook(Long bookId) {
+        Book book = bookRepository.findById(bookId).orElse(null);
+
+        if (book == null) {
+            throw new IllegalArgumentException("Book not found");
+        }
+
+        if (book.getAvailableCopies() < book.getTotalCopies()) {
+            throw new IllegalArgumentException(
+                    "Cannot delete a book while copies are borrowed");
+        }
+
+        bookRepository.delete(book);
+    }
+
     public List<Book> findAllBooks() {
         return bookRepository.findAll();
     }
