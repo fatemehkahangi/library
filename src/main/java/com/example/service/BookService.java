@@ -47,6 +47,25 @@ public class BookService {
         return bookRepository.save(book);
     }
 
+    @Transactional
+    public Book addPieces(Long bookId, Integer n) {
+        if (n == null || n <= 0) {
+            throw new IllegalArgumentException("Please enter a quantity of 1 or more");
+        }
+
+        Book book = bookRepository.findById(bookId).orElse(null);
+
+        if (book == null) {
+            throw new IllegalArgumentException("Book not found");
+        }
+
+        book.setTotalCopies(book.getTotalCopies() + n);
+        book.setAvailableCopies(book.getAvailableCopies() + n);
+
+        return bookRepository.save(book);
+    }
+        
+    
     public List<Book> findAllBooks() {
         return bookRepository.findAll();
     }

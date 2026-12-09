@@ -126,4 +126,59 @@ class BookServiceTest {
         assertEquals(Optional.empty(), bookService.findBookById(null));
         verify(bookRepository, never()).findById(any());
     }
+
+        @Test
+    void addPieces_validQuantity_increasesCopies() {
+        Book book = new Book("Clean Code", "Robert C. Martin",
+                2008, "1st", "Prentice Hall", 5);
+
+        book.setAvailableCopies(3);
+
+        when(bookRepository.findById(1L)).thenReturn(Optional.of(book));
+        when(bookRepository.save(book)).thenReturn(book);
+
+        Book result = bookService.addPieces(1L, 3);
+
+        assertEquals(8, result.getTotalCopies());
+        assertEquals(6, result.getAvailableCopies());
+        verify(bookRepository).save(book);
+    }
+
+    @Test
+    void addPieces_zeroQuantity_throwsIllegalArgumentException() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> bookService.addPieces(1L, 0)
+        );
+        verify(bookRepository, never()).save(any());
+    }
+
+    @Test
+    void addPieces_negativeQuantity_throwsIllegalArgumentException() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> bookService.addPieces(1L, -1)
+        );
+        verify(bookRepository, never()).save(any());
+    }
+
+    @Test
+    void addPieces_nullQuantity_throwsIllegalArgumentException() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> bookService.addPieces(1L, null)
+        );
+        verify(bookRepository, never()).save(any());
+    }
+
+    @Test
+    void addPieces_bookNotFound_throwsIllegalArgumentException() {
+        when(bookRepository.findById(1L)).thenReturn(Optional.empty());
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> bookService.addPieces(1L, 3)
+        );
+        verify(bookRepository, never()).save(any());
+    }
 }
