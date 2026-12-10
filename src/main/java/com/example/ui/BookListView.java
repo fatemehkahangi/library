@@ -83,16 +83,24 @@ public class BookListView extends VerticalLayout {
                 .setTextAlign(ColumnTextAlign.END);
 
         grid.addComponentColumn(book -> {
-                Button removeButton = new Button("Remove");
+            Button addButton = new Button("Add copies");
+            addButton.addClickListener(event -> {
+                AddCopiesDialog dialog = new AddCopiesDialog(
+                        book, bookService, this::refreshGrid);
+                dialog.open();
+            });
 
-                removeButton.addClickListener(event -> {
+            Button removeButton = new Button("Remove");
+            removeButton.addClickListener(event -> {
                 RemoveCopiesDialog dialog = new RemoveCopiesDialog(
                         book, bookService, this::refreshGrid);
                 dialog.open();
-                });
+            });
 
-        return removeButton;
-    }).setHeader("Actions").setAutoWidth(true);
+            HorizontalLayout actions = new HorizontalLayout(addButton, removeButton);
+            actions.setSpacing(true);
+            return actions;
+        }).setHeader("Actions").setAutoWidth(true);
     }
 
     private void refreshGrid() {
