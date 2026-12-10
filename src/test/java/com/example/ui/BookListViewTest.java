@@ -47,6 +47,6 @@ class BookListViewTest {
 
         BookListView view = new BookListView(bookService);
 
-        assertEquals(7, view.getGrid().getColumns().size());
+        assertEquals(8, view.getGrid().getColumns().size());
     }
 }
