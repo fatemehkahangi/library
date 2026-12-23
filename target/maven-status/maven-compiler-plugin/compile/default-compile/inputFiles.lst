@@ -1,4 +1,11 @@
-C:\Users\Gidroid\Downloads\app\app\library\src\main\java\com\example\Application.java
-C:\Users\Gidroid\Downloads\app\app\library\src\main\java\com\example\domain\Book.java
-C:\Users\Gidroid\Downloads\app\app\library\src\main\java\com\example\repository\BookRepository.java
-C:\Users\Gidroid\Downloads\app\app\library\src\main\java\com\example\service\BookService.java
+/home/ky/Documents/VS/Semester3/SWB/library/src/main/java/com/example/Application.java
+/home/ky/Documents/VS/Semester3/SWB/library/src/main/java/com/example/config/SampleDataInitializer.java
+/home/ky/Documents/VS/Semester3/SWB/library/src/main/java/com/example/domain/Book.java
+/home/ky/Documents/VS/Semester3/SWB/library/src/main/java/com/example/repository/BookRepository.java
+/home/ky/Documents/VS/Semester3/SWB/library/src/main/java/com/example/service/BookService.java
+/home/ky/Documents/VS/Semester3/SWB/library/src/main/java/com/example/ui/AddCopiesDialog.java
+/home/ky/Documents/VS/Semester3/SWB/library/src/main/java/com/example/ui/BookListView.java
+/home/ky/Documents/VS/Semester3/SWB/library/src/main/java/com/example/ui/HomeView.java
+/home/ky/Documents/VS/Semester3/SWB/library/src/main/java/com/example/ui/MainLayout.java
+/home/ky/Documents/VS/Semester3/SWB/library/src/main/java/com/example/ui/RegisterBookView.java
+/home/ky/Documents/VS/Semester3/SWB/library/src/main/java/com/example/ui/RemoveCopiesDialog.java
