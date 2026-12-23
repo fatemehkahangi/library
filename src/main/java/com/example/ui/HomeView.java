@@ -15,15 +15,20 @@ import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.theme.lumo.LumoUtility;
 import com.example.security.CurrentUser;
+import com.example.ui.home.BorrowedBooksSection;
+import com.example.ui.home.LikedBooksSection;
+import com.example.ui.home.SearchSection;
 
 @Route("")
 @PageTitle("Library Management System")
 public class HomeView extends VerticalLayout {
 
-    public HomeView() {
+      public HomeView(SearchSection searchSection,
+                    BorrowedBooksSection borrowedBooksSection,
+                    LikedBooksSection likedBooksSection) {
         setSizeFull();
         setAlignItems(FlexComponent.Alignment.CENTER);
-        setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
+        setJustifyContentMode(FlexComponent.JustifyContentMode.START);
         addClassName(LumoUtility.Background.CONTRAST_5);
 
         VerticalLayout container = new VerticalLayout();
@@ -51,10 +56,13 @@ public class HomeView extends VerticalLayout {
 
         Div actionCard = createActionCard();
 
-                container.add(libraryIcon, title, description);
+        container.add(libraryIcon, title, description);
         if (CurrentUser.isLibrarian()) {
             container.add(actionCard);
+        } else {
+            container.add(searchSection, borrowedBooksSection);
         }
+        container.add(likedBooksSection);
         add(container);
     }
 

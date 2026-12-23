@@ -54,14 +54,20 @@ public class MainLayout extends AppLayout {
 
     private SideNav createNavigation() {
         SideNav nav = new SideNav();
-        nav.addItem(
-                new SideNavItem("Home", HomeView.class, VaadinIcon.HOME.create()),
-                new SideNavItem("All Books", BookListView.class, VaadinIcon.BOOK.create())
-        );
+        nav.addItem(new SideNavItem("Home", HomeView.class, VaadinIcon.HOME.create()));
+
         if (CurrentUser.isLibrarian()) {
-            nav.addItem(new SideNavItem("Register Book", RegisterBookView.class,
-                    VaadinIcon.PLUS_CIRCLE.create()));
+            nav.addItem(
+                    new SideNavItem("All Books", BookListView.class, VaadinIcon.BOOK.create()),
+                    new SideNavItem("Register Book", RegisterBookView.class,
+                            VaadinIcon.PLUS_CIRCLE.create()));
+        } else {
+            nav.addItem(
+                    new SideNavItem("Borrow", BorrowView.class, VaadinIcon.DOWNLOAD_ALT.create()),
+                    new SideNavItem("Return", ReturnView.class, VaadinIcon.UPLOAD_ALT.create()));
         }
+
+        nav.addItem(new SideNavItem("Liked", LikedView.class, VaadinIcon.HEART.create()));
         return nav;
     }
 }
