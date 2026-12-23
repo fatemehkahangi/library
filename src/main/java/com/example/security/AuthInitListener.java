@@ -35,5 +35,8 @@ public class AuthInitListener implements VaadinServiceInitListener {
         if (target.isAnnotationPresent(LibrarianOnly.class) && !CurrentUser.isLibrarian()) {
             event.forwardTo(HomeView.class);
         }
+                if (target.isAnnotationPresent(MemberOnly.class) && CurrentUser.isLibrarian()) {
+            event.forwardTo(HomeView.class);
+        }
     }
 }

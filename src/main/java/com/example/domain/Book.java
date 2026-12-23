@@ -42,8 +42,22 @@ public class Book {
 
     @Column(nullable = false)
     private Integer ratingCount = 0;
+        @Column(length = 2000)
+    private String description;
 
-    // Обязательный конструктор без аргументов для JPA
+    private String language;
+
+    private Integer pages;
+
+    private String coverUrl;
+
+    private String country;
+
+    private String isbn;
+
+    private String genre;
+
+    //Required no-args constructor for JPA
     protected Book() {
     }
 
@@ -149,6 +163,61 @@ public class Book {
         this.ratingCount = ratingCount;
     }
 
+        public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getLanguage() {
+        return language;
+    }
+
+    public void setLanguage(String language) {
+        this.language = language;
+    }
+
+    public Integer getPages() {
+        return pages;
+    }
+
+    public void setPages(Integer pages) {
+        this.pages = pages;
+    }
+
+    public String getCoverUrl() {
+        return coverUrl;
+    }
+
+    public void setCoverUrl(String coverUrl) {
+        this.coverUrl = coverUrl;
+    }
+
+    public String getCountry() {
+        return country;
+    }
+
+    public void setCountry(String country) {
+        this.country = country;
+    }
+
+    public String getIsbn() {
+        return isbn;
+    }
+
+    public void setIsbn(String isbn) {
+        this.isbn = isbn;
+    }
+
+    public String getGenre() {
+        return genre;
+    }
+
+    public void setGenre(String genre) {
+        this.genre = genre;
+    }
     public double getAverageRating() {
         if (ratingCount == null || ratingCount == 0) {
             return 0.0;

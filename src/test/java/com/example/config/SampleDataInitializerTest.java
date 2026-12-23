@@ -29,10 +29,12 @@ class SampleDataInitializerTest {
     @Test
     void run_emptyDatabase_registersSampleBooks() {
         when(bookService.findAllBooks()).thenReturn(List.of());
+        when(bookService.registerBook(anyString(), anyString(), anyInt(), any(), any(), anyInt()))
+                .thenReturn(new Book("Sample", "Author", 2020, null, null, 1));
 
         initializer.run();
 
-        verify(bookService, times(5))
+        verify(bookService, times(25))
                 .registerBook(anyString(), anyString(), anyInt(), any(), any(), anyInt());
     }
 

@@ -104,7 +104,36 @@ public class BookService {
 
         bookRepository.delete(book);
     }
+    @Transactional
+    public Book updateDetails(Long bookId,
+                              String description,
+                              String language,
+                              Integer pages,
+                              String country,
+                              String isbn,
+                              String genre) {
+        Book book = bookRepository.findById(bookId)
+                .orElseThrow(() -> new IllegalArgumentException("Book not found"));
 
+        if (pages != null && pages <= 0) {
+            throw new IllegalArgumentException("Pages must be greater than 0");
+        }
+
+        String normalizedIsbn = normalizeOptionalText(isbn);
+
+        book.setDescription(normalizeOptionalText(description));
+        book.setLanguage(normalizeOptionalText(language));
+        book.setPages(pages);
+        book.setCountry(normalizeOptionalText(country));
+        book.setIsbn(normalizedIsbn);
+        book.setGenre(normalizeOptionalText(genre));
+        book.setCoverUrl(normalizedIsbn == null
+                ? null
+                : "https://covers.openlibrary.org/b/isbn/" + normalizedIsbn + "-M.jpg?default=false");
+
+        return bookRepository.save(book);
+    }
+    
     public List<Book> findAllBooks() {
         return bookRepository.findAll();
     }
