@@ -1,5 +1,6 @@
 package com.example.ui;
 
+import com.example.security.LibrarianOnly;
 import com.example.domain.Book;
 import com.example.service.BookService;
 import com.vaadin.flow.component.button.Button;
@@ -24,6 +25,7 @@ import java.time.Year;
 
 @Route("books/new")
 @PageTitle("Register Book | Library")
+@LibrarianOnly
 public class RegisterBookView extends VerticalLayout {
 
     private final BookService bookService;

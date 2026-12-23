@@ -14,6 +14,7 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.theme.lumo.LumoUtility;
+import com.example.security.CurrentUser;
 
 @Route("")
 @PageTitle("Library Management System")
@@ -50,7 +51,10 @@ public class HomeView extends VerticalLayout {
 
         Div actionCard = createActionCard();
 
-        container.add(libraryIcon, title, description, actionCard);
+                container.add(libraryIcon, title, description);
+        if (CurrentUser.isLibrarian()) {
+            container.add(actionCard);
+        }
         add(container);
     }
 
