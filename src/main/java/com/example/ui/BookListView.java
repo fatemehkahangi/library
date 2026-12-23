@@ -17,6 +17,7 @@ import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.theme.lumo.LumoUtility;
 import java.util.List;
+import com.example.security.CurrentUser;
 
 @Route("books")
 @PageTitle("All Books | Library")
@@ -51,6 +52,7 @@ public class BookListView extends VerticalLayout {
         Button registerButton = new Button("Register Book", VaadinIcon.PLUS.create(),
                 event -> getUI().ifPresent(ui -> ui.navigate(RegisterBookView.class)));
         registerButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
+                registerButton.setVisible(CurrentUser.isLibrarian());
 
         HorizontalLayout header = new HorizontalLayout(titleBlock, registerButton);
         header.setWidthFull();
@@ -100,7 +102,8 @@ public class BookListView extends VerticalLayout {
             HorizontalLayout actions = new HorizontalLayout(addButton, removeButton);
             actions.setSpacing(true);
             return actions;
-        }).setHeader("Actions").setAutoWidth(true);
+                }).setHeader("Actions").setAutoWidth(true)
+                .setVisible(CurrentUser.isLibrarian());
     }
 
     private void refreshGrid() {
